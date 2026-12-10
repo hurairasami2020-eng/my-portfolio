@@ -279,6 +279,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(139,108,255,.6);b
 textarea{min-height:110px;resize:vertical}
 .form-note{font-size:.86rem;color:var(--ink-2)}
 .success{display:none;background:var(--brand-soft);color:var(--accent);border:1px solid var(--brand);padding:14px;border-radius:12px;font-weight:700}
+.form-error{display:none;background:rgba(248,113,113,.12);color:#fca5a5;border:1px solid rgba(248,113,113,.55);padding:14px;border-radius:12px;font-weight:700;font-size:.92rem}
+.form-error a{color:#fff;text-decoration:underline}
+button[disabled]{opacity:.65;cursor:wait}
 
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:30px 0 38px;color:var(--ink-2);font-size:.92rem;background:var(--bg-soft)}
@@ -1111,8 +1114,13 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
           </div>
           <p style="font-size:.86rem;opacity:.72;margin:16px 0 0">Prefer to order with buyer protection? My B2B Lead Generation gig is live on <a href="https://www.fiverr.com/abuhurairasami" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700">Fiverr</a> — search “Targeted B2B Lead Generation with LinkedIn Contacts”. For monthly marketing, email me at hurairasami2020@gmail.com or use the form — I'll reply within 24 hours with your free audit and fixed quote.</p>
         </div>
-        <form id="contactForm" class="reveal" novalidate>
+        <form id="contactForm" class="reveal" action="https://formsubmit.co/hurairasami2020@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from portfolio website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Your name<input required name="name" placeholder="e.g. James Miller" autocomplete="name"></label>
+          <label>Your email<input required type="email" name="email" placeholder="e.g. james@company.com" autocomplete="email"></label>
           <label>Business / Company<input name="business" placeholder="e.g. Miller Real Estate, Austin TX"></label>
           <label>Your country
             <select name="country" id="countrySelect">
@@ -1125,9 +1133,10 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
             </select>
           </label>
           <label>Your message<textarea required name="message" placeholder="Tell me about your business, your target market, your goal, and your budget in USD..."></textarea></label>
-          <div class="success" id="formSuccess">✓ Thanks! Your email app will open with your message addressed to hurairasami2020@gmail.com — just press Send. If it doesn't open, email me directly at hurairasami2020@gmail.com.</div>
-          <button type="submit" class="btn btn-primary" style="width:100%;white-space:normal;text-align:center;line-height:1.3">Send Message to hurairasami2020@gmail.com →</button>
-          <p class="form-note">This opens your email app with the message pre-filled and addressed to hurairasami2020@gmail.com — nothing is stored on this page. I reply within 24 hours with your free audit and a fixed USD quote, so you can confirm your order with full clarity.</p>
+          <div class="success" id="formSuccess">✓ Message sent! Your details have been delivered directly to my Gmail inbox — hurairasami2020@gmail.com. I'll reply to your email within 24 hours with your free audit and a fixed USD quote.</div>
+          <div class="form-error" id="formError">Couldn't send automatically just now. Please email me directly at <a href="mailto:hurairasami2020@gmail.com">hurairasami2020@gmail.com</a> — or try submitting once more.</div>
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;white-space:normal;text-align:center;line-height:1.3">Send Message — Delivered to My Gmail →</button>
+          <p class="form-note">Submit and your name, email, business, country, service and message go straight to my Gmail inbox at hurairasami2020@gmail.com — no email app needed on your side. I reply within 24 hours with your free audit and a fixed USD quote.</p>
         </form>
       </div>
     </div>
@@ -1248,22 +1257,60 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
     if(contactSec)fio.observe(contactSec);
   }
 
-  // Contact form -> mailto (no fake backend)
+  // Contact form -> delivered directly to Gmail via FormSubmit (no email app needed)
   document.getElementById('contactForm').addEventListener('submit',function(ev){
     ev.preventDefault();
     var f=ev.target;
-    var name=f.name.value.trim(),msg=f.message.value.trim();
-    if(!name||!msg){showToast('Please add your name and a short message');return;}
+    var name=f.elements['name'].value.trim();
+    var email=f.elements['email'].value.trim();
+    var msg=f.elements['message'].value.trim();
+    if(!name||!email||!msg){showToast('Please add your name, email and a short message');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid email so I can reply');return;}
     var service=document.getElementById('serviceSelect').value;
     var country=document.getElementById('countrySelect').value;
-    var business=f.business.value.trim();
-    var subject=encodeURIComponent('Project enquiry — '+service+' — '+name);
-    var body=encodeURIComponent('Name: '+name+'\nBusiness: '+(business||'—')+'\nCountry: '+country+'\nService needed: '+service+'\n\nMessage:\n'+msg+'\n\n— Sent from Abu Huraira portfolio website');
-    document.getElementById('formSuccess').style.display='block';
-    var mailLink=document.createElement('a');
-    mailLink.setAttribute('href','mailto:hurairasami2020@gmail.com?subject='+subject+'&body='+body);
-    document.body.appendChild(mailLink); mailLink.click(); mailLink.remove();
-    showToast('Opening your email app…');
+    var business=f.elements['business'].value.trim();
+    var btn=document.getElementById('submitBtn');
+    var successBox=document.getElementById('formSuccess');
+    var errorBox=document.getElementById('formError');
+    successBox.style.display='none'; errorBox.style.display='none';
+    var originalText=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending to Gmail…';
+    fetch('https://formsubmit.co/ajax/hurairasami2020@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:name,
+        email:email,
+        _replyto:email,
+        business:business||'—',
+        country:country,
+        service:service,
+        message:msg,
+        _subject:'New portfolio enquiry — '+service+' — '+name,
+        _template:'table',
+        _captcha:'false'
+      })
+    }).then(function(res){
+      return res.json().catch(function(){return {};}).then(function(data){
+        if(res.ok&&(data.success===true||data.success==='true'||!data.message||/success/i.test(String(data.message||'')))){
+          successBox.style.display='block';
+          successBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+          showToast('Message sent to Gmail ✓');
+          f.reset();
+        }else{throw new Error('send failed');}
+      });
+    }).catch(function(){
+      // Fallback: open the visitor's email app with everything pre-filled to the same Gmail address
+      var subject=encodeURIComponent('Project enquiry — '+service+' — '+name);
+      var body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nBusiness: '+(business||'—')+'\nCountry: '+country+'\nService needed: '+service+'\n\nMessage:\n'+msg+'\n\n— Sent from Abu Huraira portfolio website');
+      errorBox.style.display='block';
+      var mailLink=document.createElement('a');
+      mailLink.setAttribute('href','mailto:hurairasami2020@gmail.com?subject='+subject+'&body='+body);
+      document.body.appendChild(mailLink); mailLink.click(); mailLink.remove();
+      showToast('Opening your email app as backup…');
+    }).finally(function(){
+      btn.disabled=false; btn.textContent=originalText;
+    });
   });
 
   // Pricing card buttons pre-select service
