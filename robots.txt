@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hurairasami2020-eng.github.io/my-portfolio/sitemap.xml
