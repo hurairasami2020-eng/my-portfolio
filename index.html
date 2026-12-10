@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
+<script>try{document.documentElement.setAttribute('data-theme',window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Abu Huraira — Digital Marketer & B2B Lead Generation for USA, UK, Germany & France</title>
 <meta name="description" content="Full-stack digital marketer helping businesses in the USA, UK, Germany and France with Facebook Ads, Google Ads, SEO and B2B lead generation. USD pricing, English communication, remote delivery." />
@@ -17,6 +18,13 @@
   --accent:#b7a6ff; --accent-soft:rgba(139,108,255,.18);
   --nav-bg:rgba(6,6,19,.86); --shadow:0 18px 44px rgba(0,0,0,.5); --radius:22px;
   color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#ffffff; --bg-soft:#f5f7ed; --bg-card:#ffffff; --ink:#1e2610; --ink-2:#475236; --ink-3:#71805a;
+  --line:#dbe2c6; --brand:#5f7028; --brand-dark:#48581d; --brand-soft:rgba(95,112,40,.12);
+  --accent:#4a5d1e; --accent-soft:rgba(95,112,40,.14);
+  --nav-bg:rgba(255,255,255,.92); --shadow:0 18px 44px rgba(74,93,30,.14);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -278,6 +286,20 @@ input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(139,108,255,.6);border-color:var(--brand)}
 textarea{min-height:110px;resize:vertical}
 .form-note{font-size:.86rem;color:var(--ink-2)}
+/* TWO FORMS — lead form + order / job offer form */
+.form-switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.form-tab{flex:1 1 170px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink-2);font-weight:800;font-family:"Manrope";cursor:pointer;font-size:.93rem;transition:.18s}
+.form-tab:hover{border-color:var(--brand);color:#fff}
+.form-tab.active{background:linear-gradient(135deg,#6d4ae0,#9d7bff);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+.form-head{margin-bottom:2px}
+.form-badge{display:inline-block;background:var(--brand-soft);color:var(--accent);padding:5px 11px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.form-head h3{font-size:1.35rem;color:#fff;margin:9px 0 6px}
+.form-head p{color:var(--ink-2);font-size:.93rem;margin:0}
+.form-row{display:grid;gap:14px}
+@media(min-width:620px){.form-row{grid-template-columns:1fr 1fr}}
+.form-row label{min-width:0}
+.req{color:var(--accent)}
+form[hidden]{display:none!important}
 .success{display:none;background:var(--brand-soft);color:var(--accent);border:1px solid var(--brand);padding:14px;border-radius:12px;font-weight:700}
 .form-error{display:none;background:rgba(248,113,113,.12);color:#fca5a5;border:1px solid rgba(248,113,113,.55);padding:14px;border-radius:12px;font-weight:700;font-size:.92rem}
 .form-error a{color:#fff;text-decoration:underline}
@@ -390,6 +412,85 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
   .hero-glow,.hero-photo img,.tl{animation:none}
   body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:none}
 }
+/* ===== LIGHT / NORMAL MODE — white + olive green (dark mode above stays violet) ===== */
+html[data-theme="light"] header{border-bottom-color:rgba(95,112,40,.20);box-shadow:0 1px 0 rgba(95,112,40,.05)}
+html[data-theme="light"] .logo-mark{background:linear-gradient(135deg,#5f7028,#84994a);box-shadow:0 0 18px rgba(95,112,40,.28)}
+html[data-theme="light"] .nav-links a:hover,html[data-theme="light"] .nav-links a.active{color:var(--brand-dark);text-shadow:none}
+html[data-theme="light"] .btn-primary,html[data-theme="light"] .btn-gold{background:linear-gradient(135deg,#556b2f,#7a8c3f);color:#fff;box-shadow:0 8px 24px rgba(85,107,47,.28),inset 0 0 0 1px rgba(255,255,255,.25)}
+html[data-theme="light"] .btn-primary:hover{box-shadow:0 12px 30px rgba(85,107,47,.36),inset 0 0 0 1px rgba(255,255,255,.3)}
+html[data-theme="light"] .btn-outline{border-color:rgba(95,112,40,.55);background:rgba(95,112,40,.06);color:var(--ink)}
+html[data-theme="light"] .btn-outline:hover{border-color:var(--brand);color:var(--brand-dark);box-shadow:0 0 16px rgba(95,112,40,.18)}
+html[data-theme="light"] .hero{background:radial-gradient(60% 42% at 50% 58%,rgba(132,153,74,.20),transparent 70%),var(--bg)}
+html[data-theme="light"] .hero-left h1,html[data-theme="light"] .hero-role,html[data-theme="light"] .section-head h2,html[data-theme="light"] .card h3,html[data-theme="light"] .stat b,html[data-theme="light"] .trust-flex b,html[data-theme="light"] .sample-info h3,html[data-theme="light"] .preview-head b,html[data-theme="light"] .preview-list b,html[data-theme="light"] .proof-strip b,html[data-theme="light"] .coming-card h3,html[data-theme="light"] .about-point b,html[data-theme="light"] .step h3,html[data-theme="light"] .contact-box h3,html[data-theme="light"] .form-head h3,html[data-theme="light"] .tl-item h3,html[data-theme="light"] .tl-date,html[data-theme="light"] .edu-row b,html[data-theme="light"] .price,html[data-theme="light"] .faq summary,html[data-theme="light"] .pct{color:var(--ink)}
+html[data-theme="light"] .hero-role .grad{background:linear-gradient(180deg,#7a8c3f,#48581d);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .hero-role .grad .h-letter{background:linear-gradient(180deg,#7a8c3f,#48581d);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .hero-socials a{background:#556b2f;border-color:#556b2f}
+html[data-theme="light"] .hero-socials a:hover{border-color:var(--brand-dark);box-shadow:0 0 16px rgba(85,107,47,.35)}
+html[data-theme="light"] .hero-glow{background:radial-gradient(50% 50% at 50% 50%,rgba(122,140,63,.78),rgba(85,107,47,.34) 55%,transparent 75%)}
+html[data-theme="light"] .photo-badge{background:rgba(255,255,255,.92);color:var(--ink);border-color:rgba(95,112,40,.45)}
+html[data-theme="light"] .hero-tilt:after{box-shadow:inset 0 0 52px 26px rgba(255,255,255,.42),inset 0 -46px 60px 10px rgba(95,112,40,.16)}
+html[data-theme="light"] .avail{border-color:rgba(95,112,40,.4)}
+html[data-theme="light"] .proof-link:hover{color:var(--brand-dark)}
+html[data-theme="light"] .stat{background:radial-gradient(130% 80% at 50% 120%,rgba(122,140,63,.20),transparent 65%),var(--bg-card)}
+html[data-theme="light"] .card{background:radial-gradient(130% 70% at 50% 118%,rgba(122,140,63,.16),transparent 62%),var(--bg-card)}
+html[data-theme="light"] .card:hover{border-color:rgba(95,112,40,.55);box-shadow:0 16px 36px rgba(85,107,47,.16)}
+html[data-theme="light"] .about-photo{box-shadow:0 0 0 1px rgba(95,112,40,.14),0 0 55px rgba(122,140,63,.38),0 24px 50px rgba(85,107,47,.18);background:radial-gradient(120% 70% at 50% 115%,rgba(122,140,63,.22),transparent 60%),#f5f7ed;border-color:rgba(95,112,40,.35)}
+html[data-theme="light"] .chip.active{background:linear-gradient(135deg,#556b2f,#7a8c3f);box-shadow:0 6px 18px rgba(85,107,47,.28)}
+html[data-theme="light"] .bar{background:#e6ead6}
+html[data-theme="light"] .bar i{background:linear-gradient(90deg,#556b2f,#9aa86a);box-shadow:0 0 10px rgba(95,112,40,.35)}
+html[data-theme="light"] .sample-card{background:radial-gradient(120% 55% at 50% 112%,rgba(122,140,63,.16),transparent 60%),var(--bg-card)}
+html[data-theme="light"] .sample-card:hover{border-color:rgba(95,112,40,.5)}
+html[data-theme="light"] .sample-preview{background:rgba(85,107,47,.04)}
+html[data-theme="light"] .preview-list li{background:#f9faf3}
+html[data-theme="light"] .badge-count{background:#556b2f;color:#fff}
+html[data-theme="light"] .coming-card{background:radial-gradient(130% 70% at 50% 118%,rgba(122,140,63,.14),transparent 62%),var(--bg-card);border-color:rgba(95,112,40,.45)}
+html[data-theme="light"] .price-card.pop{border-color:var(--brand);box-shadow:0 0 28px rgba(85,107,47,.18)}
+html[data-theme="light"] .pop-label{background:linear-gradient(135deg,#556b2f,#7a8c3f)}
+html[data-theme="light"] .toggle-row button.active,html[data-theme="light"] .tab-btn.active,html[data-theme="light"] .form-tab.active{background:linear-gradient(135deg,#556b2f,#7a8c3f);box-shadow:0 6px 18px rgba(85,107,47,.28)}
+html[data-theme="light"] .tab-btn:hover,html[data-theme="light"] .form-tab:hover{color:var(--brand-dark)}
+html[data-theme="light"] .step{background:radial-gradient(130% 70% at 50% 118%,rgba(122,140,63,.14),transparent 62%),var(--bg-card)}
+html[data-theme="light"] .cta-band{background:linear-gradient(135deg,#3f4d1e,#556b2f);border-color:rgba(85,107,47,.5);box-shadow:0 0 40px rgba(85,107,47,.18)}
+html[data-theme="light"] .cta-band h2{color:#fff}
+html[data-theme="light"] .contact-box{background:radial-gradient(120% 60% at 50% 115%,rgba(122,140,63,.16),transparent 62%),var(--bg-card)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] input:focus,html[data-theme="light"] select:focus,html[data-theme="light"] textarea:focus{outline-color:rgba(95,112,40,.55);border-color:var(--brand)}
+html[data-theme="light"] .cursor-dot{background:#3f4d1e;box-shadow:0 0 10px rgba(95,112,40,.7)}
+html[data-theme="light"] .cursor-ring{background:radial-gradient(circle at 38% 34%,rgba(230,238,205,.96),rgba(154,168,106,.88) 62%,rgba(85,107,47,.82));box-shadow:0 0 32px rgba(85,107,47,.35),inset 0 0 18px rgba(255,255,255,.3)}
+html[data-theme="light"] .scroll-progress i{background:linear-gradient(90deg,#556b2f,#9aa86a);box-shadow:0 0 10px rgba(95,112,40,.55)}
+html[data-theme="light"] .tl-dot{box-shadow:0 0 0 5px rgba(95,112,40,.18),0 0 14px rgba(95,112,40,.55)}
+html[data-theme="light"] .car-track .sample-card:before{color:rgba(95,112,40,.14)}
+html[data-theme="light"] .car-btn{border-color:rgba(95,112,40,.5);background:rgba(95,112,40,.08);color:var(--ink)}
+html[data-theme="light"] .car-btn:hover:not(:disabled){background:linear-gradient(135deg,#556b2f,#7a8c3f);color:#fff;box-shadow:0 8px 22px rgba(85,107,47,.3)}
+html[data-theme="light"] .car-dot{background:#cbd6a8}
+html[data-theme="light"] .car-dot.active{background:var(--brand);box-shadow:0 0 10px rgba(95,112,40,.6)}
+html[data-theme="light"] .toast{background:#1e2610;color:#fff}
+html[data-theme="light"] .form-error{background:rgba(185,28,28,.07);color:#991b1b;border-color:rgba(185,28,28,.35)}
+html[data-theme="light"] .form-error a{color:#7f1d1d}
+#themeBtn{font-size:1.05rem;line-height:1}
+/* ===== PHOTO THEME MATCH + MODE-SWITCH ANIMATION ===== */
+/* Smooth crossfade of colours when the mode changes */
+body,.hero,header,.hero-glow,.hero-photo img,.about-photo,.about-photo img{transition:background-color .6s ease,background .6s ease,border-color .6s ease,box-shadow .6s ease,color .5s ease}
+/* Hero photo — violet glow in dark, olive glow in light */
+.hero-photo img{box-shadow:0 18px 50px rgba(109,74,224,.35),0 0 0 1px rgba(167,139,255,.22)}
+html[data-theme="light"] .hero-photo img{box-shadow:0 18px 50px rgba(85,107,47,.30),0 0 0 1px rgba(95,112,40,.22),0 0 44px rgba(122,140,63,.22)}
+html[data-theme="light"] .hero-photo{background:radial-gradient(58% 52% at 50% 62%,rgba(122,140,63,.20),transparent 72%);border-radius:36px}
+/* About photo — violet halo in dark, olive halo + tint in light */
+.about-photo{position:relative;box-shadow:0 0 60px rgba(124,92,255,.28),0 24px 50px rgba(0,0,0,.35)}
+.about-photo:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 46px 14px rgba(6,6,19,.55),inset 0 -34px 46px rgba(109,74,224,.16);z-index:1}
+.about-photo .about-caption{position:relative;z-index:2}
+html[data-theme="light"] .about-photo:after{box-shadow:inset 0 0 46px 14px rgba(255,255,255,.30),inset 0 -34px 46px rgba(95,112,40,.20)}
+/* Animation played only at the moment the mode switches (JS adds .theme-switching for ~1.15s):
+   the photo flies in from off-position and settles into its place in the new mode */
+@keyframes photoFlyIn{0%{opacity:0;transform:translate(-46px,54px) scale(.90) rotate(-2.4deg);filter:blur(7px)}46%{opacity:1;filter:blur(0)}62%{transform:translate(7px,-9px) scale(1.012) rotate(.5deg)}80%{transform:translate(-2px,3px) scale(.998) rotate(-.15deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg);filter:blur(0)}}
+@keyframes aboutFlyIn{0%{opacity:0;transform:translate(-30px,44px) scale(.94) rotate(-1.2deg);filter:blur(6px)}46%{opacity:1;filter:blur(0)}64%{transform:translate(4px,-6px) scale(1.006) rotate(.3deg)}82%{transform:translate(-1px,2px) scale(.999) rotate(0deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg);filter:blur(0)}}
+@keyframes glowFlyIn{0%{opacity:0;transform:translate(-30px,26px) scale(.78)}55%{opacity:1}100%{opacity:.85;transform:translate(0,0) scale(1)}}
+html.theme-switching .hero-photo{animation:photoFlyIn 1.12s cubic-bezier(.16,.8,.26,1) both}
+html.theme-switching .hero-glow{animation:glowFlyIn 1.12s cubic-bezier(.16,.8,.26,1) both}
+html.theme-switching .about-photo{animation:aboutFlyIn 1.12s cubic-bezier(.16,.8,.26,1) both}
+@media(prefers-reduced-motion:reduce){
+  html.theme-switching .hero-glow,html.theme-switching .hero-photo,html.theme-switching .about-photo{animation:none}
+  body,.hero,header,.hero-glow,.hero-photo img,.about-photo,.about-photo img{transition:none}
+}
 </style>
 </head>
 <body>
@@ -404,7 +505,7 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
       <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#experience">Experience</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch to light (white &amp; olive) mode" aria-pressed="false">☀️</button>
       <a class="btn btn-primary" href="#contact" style="padding:10px 16px">Hire Me</a>
       <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
     </div>
@@ -1085,7 +1186,7 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
-      <div class="section-head reveal"><div class="mono">07 — Contact</div><h2>Let's grow your business</h2><p>Tell me what you sell and what you want — more sales, more leads, or better Google visibility. I'll reply with a free audit and a clear next step in USD.</p></div>
+      <div class="section-head reveal"><div class="mono">07 — Contact</div><h2>Get leads — or place an order</h2><p>Two quick forms, both delivered straight to my Gmail. Use the <strong>Lead Form</strong> to get a free lead quote and sample, or the <strong>Order / Job Offer Form</strong> to place an order or offer me work directly. I reply within 24 hours.</p></div>
       <div class="contact-grid">
         <div class="contact-box reveal">
           <h3>Abu Huraira</h3>
@@ -1112,32 +1213,128 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
             <button class="btn btn-outline" id="copyEmailBtn2" style="background:transparent">Copy Email Address</button>
             <a class="btn btn-outline" href="#pricing" style="background:transparent">View Packages</a>
           </div>
-          <p style="font-size:.86rem;opacity:.72;margin:16px 0 0">Prefer to order with buyer protection? My B2B Lead Generation gig is live on <a href="https://www.fiverr.com/abuhurairasami" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700">Fiverr</a> — search “Targeted B2B Lead Generation with LinkedIn Contacts”. For monthly marketing, email me at hurairasami2020@gmail.com or use the form — I'll reply within 24 hours with your free audit and fixed quote.</p>
+          <p style="font-size:.86rem;opacity:.72;margin:16px 0 0">Prefer to order with buyer protection? My B2B Lead Generation gig is live on <a href="https://www.fiverr.com/abuhurairasami" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700">Fiverr</a> — search “Targeted B2B Lead Generation with LinkedIn Contacts”. For monthly marketing, email me at hurairasami2020@gmail.com or use the forms — the Lead Form for a lead quote, or the Order Form to place an order or offer work. I'll reply within 24 hours with your free audit and fixed quote.</p>
         </div>
-        <form id="contactForm" class="reveal" action="https://formsubmit.co/hurairasami2020@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New enquiry from portfolio website">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label>Your name<input required name="name" placeholder="e.g. James Miller" autocomplete="name"></label>
-          <label>Your email<input required type="email" name="email" placeholder="e.g. james@company.com" autocomplete="email"></label>
-          <label>Business / Company<input name="business" placeholder="e.g. Miller Real Estate, Austin TX"></label>
-          <label>Your country
-            <select name="country" id="countrySelect">
-              <option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Other</option>
-            </select>
-          </label>
-          <label>What do you need?
-            <select name="service" id="serviceSelect">
-              <option>Facebook Ads</option><option>Google Ads</option><option>SEO / Google</option><option>Page Management + Content</option><option>B2B Lead Generation (Fiverr)</option><option>Full-Stack Package</option><option>Remote Job Opportunity</option><option>Something else</option>
-            </select>
-          </label>
-          <label>Your message<textarea required name="message" placeholder="Tell me about your business, your target market, your goal, and your budget in USD..."></textarea></label>
-          <div class="success" id="formSuccess">✓ Message sent! Your details have been delivered directly to my Gmail inbox — hurairasami2020@gmail.com. I'll reply to your email within 24 hours with your free audit and a fixed USD quote.</div>
-          <div class="form-error" id="formError">Couldn't send automatically just now. Please email me directly at <a href="mailto:hurairasami2020@gmail.com">hurairasami2020@gmail.com</a> — or try submitting once more.</div>
-          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;white-space:normal;text-align:center;line-height:1.3">Send Message — Delivered to My Gmail →</button>
-          <p class="form-note">Submit and your name, email, business, country, service and message go straight to my Gmail inbox at hurairasami2020@gmail.com — no email app needed on your side. I reply within 24 hours with your free audit and a fixed USD quote.</p>
-        </form>
+        <div class="reveal" id="formsPanel">
+          <div class="form-switch" role="tablist" aria-label="Choose a form">
+            <button type="button" class="form-tab active" data-form-tab="lead" role="tab" aria-selected="true">🎯 Lead Form — Get a Quote</button>
+            <button type="button" class="form-tab" data-form-tab="order" role="tab" aria-selected="false">🛒 Order / Offer Work</button>
+          </div>
+
+          <!-- LEAD FORM -->
+          <form id="leadForm" data-gmail-form data-form-type="LEAD REQUEST" action="https://formsubmit.co/hurairasami2020@gmail.com" method="POST">
+            <div class="form-head">
+              <span class="form-badge">Lead Form</span>
+              <h3>Tell me which leads you need</h3>
+              <p>Fill this in and I'll reply within 24 hours with a free sample, a fixed USD price and delivery time — no obligation.</p>
+            </div>
+            <div class="form-row">
+              <label>Your full name <span class="req">*</span><input required name="name" placeholder="e.g. James Miller" autocomplete="name"></label>
+              <label>Your email <span class="req">*</span><input required type="email" name="email" placeholder="e.g. james@company.com" autocomplete="email"></label>
+            </div>
+            <div class="form-row">
+              <label>WhatsApp / Phone<input name="WhatsApp / Phone" placeholder="e.g. +1 512 555 0100" autocomplete="tel"></label>
+              <label>Company / Business<input name="Company / Business" placeholder="e.g. Miller Real Estate, Austin TX"></label>
+            </div>
+            <div class="form-row">
+              <label>Your website<input name="Website" placeholder="e.g. millerrealestate.com"></label>
+              <label>Your country
+                <select name="Country">
+                  <option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Industry / Niche you want leads from
+                <select name="Industry / Niche">
+                  <option>Real Estate</option><option>Marketing / Creative Agency</option><option>SaaS / Technology</option><option>Local Services</option><option>E-commerce</option><option>Healthcare</option><option>Finance</option><option>Solar / Home Services</option><option>Other</option>
+                </select>
+              </label>
+              <label>Target location for leads<input name="Target Location" placeholder="e.g. Texas, USA — or London, UK"></label>
+            </div>
+            <div class="form-row">
+              <label>How many leads do you need?
+                <select name="Leads Needed">
+                  <option>Free sample — 10 leads first</option><option>250 leads</option><option>500 leads</option><option>1,000 leads</option><option>Ongoing — monthly leads</option><option>Not sure yet</option>
+                </select>
+              </label>
+              <label>What contact data do you need?
+                <select name="Data Needed">
+                  <option>Email + Phone + LinkedIn (full)</option><option>Business email only</option><option>Email + phone</option><option>LinkedIn profiles only</option>
+                </select>
+              </label>
+            </div>
+            <label>Your budget for this lead list
+              <select name="Budget">
+                <option>Not sure yet</option><option>Under $50</option><option>$50 – $100</option><option>$100 – $250</option><option>$250+</option>
+              </select>
+            </label>
+            <label>Target criteria <span class="req">*</span><textarea required name="Target Criteria" placeholder="Who exactly should be on the list? Job titles (e.g. Owner, Broker, CEO), company size, cities — anything specific..."></textarea></label>
+            <div class="success">✓ Lead request sent! Your details have been delivered directly to my Gmail inbox — hurairasami2020@gmail.com. I'll reply to your email within 24 hours with your free sample and a fixed USD quote.</div>
+            <div class="form-error">Couldn't send automatically just now. Please email me directly at <a href="mailto:hurairasami2020@gmail.com">hurairasami2020@gmail.com</a> — or try submitting once more.</div>
+            <button type="submit" class="btn btn-primary" style="width:100%;white-space:normal;text-align:center;line-height:1.3">Get My Free Sample &amp; Quote →</button>
+            <p class="form-note">Submitting sends this lead request straight to my Gmail at hurairasami2020@gmail.com — no email app needed on your side.</p>
+          </form>
+
+          <!-- ORDER / JOB OFFER FORM -->
+          <form id="orderForm" data-gmail-form data-form-type="ORDER / JOB OFFER" action="https://formsubmit.co/hurairasami2020@gmail.com" method="POST" hidden>
+            <div class="form-head">
+              <span class="form-badge">Order / Hire Me</span>
+              <h3>Place an order or offer me work</h3>
+              <p>Ordering a package, hiring me monthly, or offering a remote job? Give me the details here — I'll confirm price, timeline and next steps within 24 hours.</p>
+            </div>
+            <div class="form-row">
+              <label>Your full name <span class="req">*</span><input required name="name" placeholder="e.g. James Miller" autocomplete="name"></label>
+              <label>Your email <span class="req">*</span><input required type="email" name="email" placeholder="e.g. james@company.com" autocomplete="email"></label>
+            </div>
+            <div class="form-row">
+              <label>Company / Business<input name="Company / Business" placeholder="e.g. Miller Real Estate, Austin TX"></label>
+              <label>Your country
+                <select name="Country">
+                  <option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>I want to…
+                <select name="Order Type" id="orderTypeSelect">
+                  <option>Place an order</option><option>Hire for monthly marketing</option><option>Offer a remote job</option><option>Custom project / collaboration</option>
+                </select>
+              </label>
+              <label>Service needed
+                <select name="Service" id="orderServiceSelect">
+                  <option>B2B Lead Generation</option><option>Facebook Ads</option><option>Google Ads</option><option>SEO / Google</option><option>Page Management + Content</option><option>Full-Stack Package</option><option>Remote Job — Digital Marketing</option><option>Something else</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Package
+                <select name="Package" id="orderPackageSelect">
+                  <option>Custom / Not sure yet</option><option>Basic — 250 leads · $40</option><option>Standard — 250 leads · $50</option><option>Premium — 500 leads · $80</option><option>Starter — $85 / month</option><option>Growth — $150 / month</option><option>Full Stack — $210 / month</option>
+                </select>
+              </label>
+              <label>Your budget (USD)<input name="Budget (USD)" placeholder="e.g. $150"></label>
+            </div>
+            <div class="form-row">
+              <label>Start date<input type="date" name="Start Date"></label>
+              <label>Deadline / Timeline
+                <select name="Timeline">
+                  <option>As soon as possible</option><option>Within 1 week</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Flexible</option>
+                </select>
+              </label>
+            </div>
+            <label>Best way to reach you
+              <select name="Contact Via">
+                <option>Email</option><option>WhatsApp</option><option>Fiverr</option><option>LinkedIn</option>
+              </select>
+            </label>
+            <label>Order / job details <span class="req">*</span><textarea required name="Order Details" placeholder="Describe the work: what you need delivered, your target market, links to your page/site, and anything I should know before I confirm..."></textarea></label>
+            <div class="success">✓ Order sent! Your details have been delivered directly to my Gmail inbox — hurairasami2020@gmail.com. I'll reply to your email within 24 hours to confirm the price, timeline and next steps.</div>
+            <div class="form-error">Couldn't send automatically just now. Please email me directly at <a href="mailto:hurairasami2020@gmail.com">hurairasami2020@gmail.com</a> — or try submitting once more.</div>
+            <button type="submit" class="btn btn-primary" style="width:100%;white-space:normal;text-align:center;line-height:1.3">Send Order / Offer →</button>
+            <p class="form-note">Submitting sends this order straight to my Gmail at hurairasami2020@gmail.com — no email app needed on your side. Prefer buyer protection? You can also order the lead packages on <a href="https://www.fiverr.com/abuhurairasami" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">Fiverr</a>.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -1171,11 +1368,41 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
 
 <script>
 (function(){
-  // Theme toggle (in-memory only for this session + respects system by default)
+  // Theme toggle — dark keeps the violet theme, light is white + olive green.
+  // In-memory only for this session; first load follows the visitor's system setting.
   var themeBtn=document.getElementById('themeBtn');
+  var rootEl=document.documentElement;
+  var userPickedTheme=false;
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function currentTheme(){return rootEl.getAttribute('data-theme')==='light'?'light':'dark';}
+  function applyTheme(t,announce){
+    rootEl.setAttribute('data-theme',t);
+    var isLight=t==='light';
+    themeBtn.textContent=isLight?'🌙':'☀️';
+    themeBtn.setAttribute('aria-label',isLight?'Switch to dark mode':'Switch to light mode');
+    themeBtn.setAttribute('title',isLight?'Switch to dark mode':'Switch to light (white & olive) mode');
+    themeBtn.setAttribute('aria-pressed',isLight?'true':'false');
+    if(announce){
+      if(!reduceMotion){
+        rootEl.classList.remove('theme-switching');
+        void rootEl.offsetWidth;
+        rootEl.classList.add('theme-switching');
+        setTimeout(function(){rootEl.classList.remove('theme-switching');},1180);
+      }
+      showToast(isLight?'Light mode — white & olive green':'Dark mode — violet theme');
+    }
+  }
+  applyTheme(currentTheme(),false);
   themeBtn.addEventListener('click',function(){
-    showToast('Signature dark theme — violet on near-black');
+    userPickedTheme=true;
+    applyTheme(currentTheme()==='light'?'dark':'light',true);
   });
+  if(window.matchMedia){
+    var schemeQuery=window.matchMedia('(prefers-color-scheme: light)');
+    var onSchemeChange=function(e){if(!userPickedTheme)applyTheme(e.matches?'light':'dark',false);};
+    if(schemeQuery.addEventListener)schemeQuery.addEventListener('change',onSchemeChange);
+    else if(schemeQuery.addListener)schemeQuery.addListener(onSchemeChange);
+  }
 
   // Mobile menu
   var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
@@ -1257,70 +1484,100 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{display:block}
     if(contactSec)fio.observe(contactSec);
   }
 
-  // Contact form -> delivered directly to Gmail via FormSubmit (no email app needed)
-  document.getElementById('contactForm').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var f=ev.target;
-    var name=f.elements['name'].value.trim();
-    var email=f.elements['email'].value.trim();
-    var msg=f.elements['message'].value.trim();
-    if(!name||!email||!msg){showToast('Please add your name, email and a short message');return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid email so I can reply');return;}
-    var service=document.getElementById('serviceSelect').value;
-    var country=document.getElementById('countrySelect').value;
-    var business=f.elements['business'].value.trim();
-    var btn=document.getElementById('submitBtn');
-    var successBox=document.getElementById('formSuccess');
-    var errorBox=document.getElementById('formError');
-    successBox.style.display='none'; errorBox.style.display='none';
-    var originalText=btn.textContent;
-    btn.disabled=true; btn.textContent='Sending to Gmail…';
-    fetch('https://formsubmit.co/ajax/hurairasami2020@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        name:name,
-        email:email,
-        _replyto:email,
-        business:business||'—',
-        country:country,
-        service:service,
-        message:msg,
-        _subject:'New portfolio enquiry — '+service+' — '+name,
-        _template:'table',
-        _captcha:'false'
-      })
-    }).then(function(res){
-      return res.json().catch(function(){return {};}).then(function(data){
-        if(res.ok&&(data.success===true||data.success==='true'||!data.message||/success/i.test(String(data.message||'')))){
-          successBox.style.display='block';
-          successBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-          showToast('Message sent to Gmail ✓');
-          f.reset();
-        }else{throw new Error('send failed');}
+  // Form tabs — Lead Form vs Order / Job Offer Form
+  var leadForm=document.getElementById('leadForm'), orderForm=document.getElementById('orderForm');
+  function showForm(which){
+    var isLead=which!=='order';
+    if(leadForm)leadForm.hidden=!isLead;
+    if(orderForm)orderForm.hidden=isLead;
+    document.querySelectorAll('.form-tab').forEach(function(t){
+      var active=(t.getAttribute('data-form-tab')===(isLead?'lead':'order'));
+      t.classList.toggle('active',active);
+      t.setAttribute('aria-selected',active?'true':'false');
+    });
+  }
+  window.showPortfolioForm=showForm;
+  document.querySelectorAll('.form-tab').forEach(function(t){
+    t.addEventListener('click',function(){showForm(t.getAttribute('data-form-tab'));});
+  });
+
+  // Both forms -> delivered directly to Gmail via FormSubmit (no email app needed)
+  document.querySelectorAll('form[data-gmail-form]').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var type=f.getAttribute('data-form-type')||'ENQUIRY';
+      var name=(f.elements['name']?f.elements['name'].value:'').trim();
+      var email=(f.elements['email']?f.elements['email'].value:'').trim();
+      if(!name||!email){showToast('Please add your name and email');return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid email so I can reply');return;}
+      var detailField=f.elements['Target Criteria']||f.elements['Order Details'];
+      if(detailField&&!detailField.value.trim()){showToast('Please add a few details so I can reply with a quote');return;}
+      var payload={_subject:type+' — '+name,_template:'table',_captcha:'false',_replyto:email};
+      var lines=[];
+      new FormData(f).forEach(function(v,k){
+        var val=String(v||'').trim();
+        payload[k]=val||'—';
+        lines.push(k+': '+(val||'—'));
       });
-    }).catch(function(){
-      // Fallback: open the visitor's email app with everything pre-filled to the same Gmail address
-      var subject=encodeURIComponent('Project enquiry — '+service+' — '+name);
-      var body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nBusiness: '+(business||'—')+'\nCountry: '+country+'\nService needed: '+service+'\n\nMessage:\n'+msg+'\n\n— Sent from Abu Huraira portfolio website');
-      errorBox.style.display='block';
-      var mailLink=document.createElement('a');
-      mailLink.setAttribute('href','mailto:hurairasami2020@gmail.com?subject='+subject+'&body='+body);
-      document.body.appendChild(mailLink); mailLink.click(); mailLink.remove();
-      showToast('Opening your email app as backup…');
-    }).finally(function(){
-      btn.disabled=false; btn.textContent=originalText;
+      payload.name=name; payload.email=email;
+      var btn=f.querySelector('button[type="submit"]');
+      var successBox=f.querySelector('.success');
+      var errorBox=f.querySelector('.form-error');
+      if(successBox)successBox.style.display='none';
+      if(errorBox)errorBox.style.display='none';
+      var originalText=btn.textContent;
+      btn.disabled=true; btn.textContent='Sending to Gmail…';
+      fetch('https://formsubmit.co/ajax/hurairasami2020@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      }).then(function(res){
+        return res.json().catch(function(){return {};}).then(function(data){
+          if(res.ok&&(data.success===true||data.success==='true'||!data.message||/success/i.test(String(data.message||'')))){
+            if(successBox){successBox.style.display='block';successBox.scrollIntoView({behavior:'smooth',block:'nearest'});}
+            showToast('Sent to Gmail ✓');
+            f.reset();
+          }else{throw new Error('send failed');}
+        });
+      }).catch(function(){
+        // Fallback: open the visitor's email app with everything pre-filled to the same Gmail address
+        if(errorBox)errorBox.style.display='block';
+        var subject=encodeURIComponent(type+' — '+name);
+        var body=encodeURIComponent(lines.join('\n')+'\n\n— Sent from Abu Huraira portfolio website');
+        var mailLink=document.createElement('a');
+        mailLink.setAttribute('href','mailto:hurairasami2020@gmail.com?subject='+subject+'&body='+body);
+        document.body.appendChild(mailLink); mailLink.click(); mailLink.remove();
+        showToast('Opening your email app as backup…');
+      }).finally(function(){
+        btn.disabled=false; btn.textContent=originalText;
+      });
     });
   });
 
-  // Pricing card buttons pre-select service
+  // Pricing card buttons open the Order form with the package pre-selected
   document.querySelectorAll('.price-card .btn').forEach(function(btn){
     btn.addEventListener('click',function(){
       var card=btn.closest('.price-card'); if(!card)return;
-      var title=card.querySelector('h3').textContent;
-      var sel=document.getElementById('serviceSelect');
-      if(title==='Basic'||title==='Standard'||title==='Premium') sel.value='B2B Lead Generation (Fiverr)';
-      else if(title==='Full Stack') sel.value='Full-Stack Package';
+      var title=card.querySelector('h3').textContent.trim();
+      showForm('order');
+      var pkg=document.getElementById('orderPackageSelect');
+      var svc=document.getElementById('orderServiceSelect');
+      var typ=document.getElementById('orderTypeSelect');
+      var map={
+        'Basic':'Basic — 250 leads · $40',
+        'Standard':'Standard — 250 leads · $50',
+        'Premium':'Premium — 500 leads · $80',
+        'Starter':'Starter — $85 / month',
+        'Growth':'Growth — $150 / month',
+        'Full Stack':'Full Stack — $210 / month'
+      };
+      if(pkg&&map[title])pkg.value=map[title];
+      if(svc){
+        if(title==='Basic'||title==='Standard'||title==='Premium')svc.value='B2B Lead Generation';
+        else if(title==='Full Stack')svc.value='Full-Stack Package';
+        else if(title==='Starter'||title==='Growth')svc.value='Facebook Ads';
+      }
+      if(typ)typ.value=(title==='Starter'||title==='Growth'||title==='Full Stack')?'Hire for monthly marketing':'Place an order';
     });
   });
 })();
